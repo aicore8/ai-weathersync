@@ -17,5 +17,7 @@
   "changeMinutes": 20,
   "blackout": false,
   "snowGrip": 0,
-  "snowGround": true
+  "snowGround": true,
+  "rainLevel": -1,
+  "snowLevel": -1
 }
