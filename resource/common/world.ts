@@ -39,10 +39,16 @@ export interface Settings {
   snowGrip: number;
   /** Snow on the ground (tracks and the white pass) in snow weather. */
   snowGround: boolean;
+  /** How hard it rains in rain weather, 0-1; -1 = the game's own (from kora_weathersync's weatherEffects). */
+  rainLevel: number;
+  /** How hard it snows in snow weather, 0-1; -1 = the game's own. */
+  snowLevel: number;
 }
 
 /** GlobalState prefix of a region's current weather (`ai:rweather:<id>`). */
 export const REGION_PREFIX = "ai:rweather:";
+/** Weathers with rain (the panel's `rainLevel` applies to them). */
+export const RAINY: ReadonlySet<string> = new Set(["RAIN", "THUNDER"]);
 /** Weathers that put snow on the ground. */
 export const SNOWY: ReadonlySet<string> = new Set([
   "XMAS",
@@ -95,6 +101,8 @@ export function readSettings(raw: unknown): Settings {
     blackout: bool(s.blackout, false),
     snowGrip: num(s.snowGrip, 0.2, 0, 1),
     snowGround: bool(s.snowGround, true),
+    rainLevel: num(s.rainLevel, -1, -1, 1),
+    snowLevel: num(s.snowLevel, -1, -1, 1),
   };
 }
 

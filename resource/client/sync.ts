@@ -11,6 +11,7 @@ import {
   KEYS,
   minutesAt,
   toClock,
+  RAINY,
   SNOWY,
   type Clock,
 } from "common/world";
@@ -84,6 +85,10 @@ class Sync {
     ForceSnowPass(snowy && this.regions.settings.snowGround);
     SetForceVehicleTrails(snowy);
     SetForcePedFootstepsTracks(snowy);
+    // The panel's strength only in its own weathers; -1 gives the game its own level back.
+    const { rainLevel, snowLevel } = this.regions.settings;
+    SetRainLevel(RAINY.has(type) ? rainLevel : -1);
+    SetSnowLevel(snowy ? snowLevel : -1);
     if (type === this.weather) return;
     this.weather = type;
     ClearOverrideWeather();

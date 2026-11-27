@@ -19,8 +19,10 @@ export const settingsFile: FileSpec = {
     blackout: { type: "bool" },
     snowGrip: { type: "number", min: 0, max: 1, optional: true },
     snowGround: { type: "bool", optional: true },
+    rainLevel: { type: "number", min: -1, max: 1, optional: true },
+    snowLevel: { type: "number", min: -1, max: 1, optional: true },
   },
-  defaults: { snowGrip: 0.2, snowGround: true },
+  defaults: { snowGrip: 0.2, snowGround: true, rainLevel: -1, snowLevel: -1 },
 };
 
 export const settingsTab: TabSpec = {
@@ -99,6 +101,15 @@ export const settingsTab: TabSpec = {
           label: "ADMIN_F_BLACKOUT",
           hint: "ADMIN_H_BLACKOUT",
         },
+        {
+          widget: "number",
+          path: "rainLevel",
+          label: "ADMIN_F_RAIN_LEVEL",
+          hint: "ADMIN_H_RAIN_LEVEL",
+          min: -1,
+          max: 1,
+          step: 0.05,
+        },
       ],
     },
     {
@@ -120,6 +131,15 @@ export const settingsTab: TabSpec = {
           path: "snowGround",
           label: "ADMIN_F_SNOW_GROUND",
           hint: "ADMIN_H_SNOW_GROUND",
+        },
+        {
+          widget: "number",
+          path: "snowLevel",
+          label: "ADMIN_F_SNOW_LEVEL",
+          hint: "ADMIN_H_SNOW_LEVEL",
+          min: -1,
+          max: 1,
+          step: 0.05,
         },
       ],
     },

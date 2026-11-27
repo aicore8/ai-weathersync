@@ -17,6 +17,10 @@
       "description": "Stop the clock: Time stands still at the current hour.",
       "type": "boolean"
     },
+    "keepTime": {
+      "description": "Keep time across restarts: After a server restart the clock and weather go on from where they were. Off: the clock starts at the start hour.",
+      "type": "boolean"
+    },
     "startHour": {
       "description": "Hour after a restart: The clock starts at this hour when the server starts.",
       "type": "integer",
@@ -57,6 +61,18 @@
     "snowGround": {
       "description": "Snow on the ground: Covers the ground white and leaves tyre and footprint tracks while it snows.",
       "type": "boolean"
+    },
+    "rainLevel": {
+      "description": "Rain strength: How hard it rains in rain and thunder weather, from 0 (dry) to 1 (downpour). -1 leaves it to the game.",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "snowLevel": {
+      "description": "Snowfall strength: How hard it snows in snow weather, from 0 to 1. -1 leaves it to the game.",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
     }
   },
   "required": [
