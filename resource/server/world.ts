@@ -6,9 +6,11 @@ import {
   onClientCallback,
 } from "@aicore8/lib/server";
 import { EVENTS, KEYS, minutesAt, toClock, type Clock } from "common/world";
-import type { Weather } from "@aicore8/shared";
+import { isWeather, type Weather } from "@aicore8/shared";
 import { content, panel } from "./content";
 import { startRegionWeather } from "./regions";
+
+const SAVE_KVP = "aiweather:saved";
 
 const clockState = new GlobalKey(KEYS.clock, (v) => toClock(v) ?? undefined);
 const weatherState = new GlobalKey(KEYS.weather, (v) =>
@@ -79,6 +81,7 @@ class World {
 export const world = new World();
 const restored = clockState.get();
 if (restored) world.clock = restored;
+else if (content.settings.keepTime) restoreSaved();
 world.publish();
 world.schedule();
 startRegionWeather(panel);
@@ -88,6 +91,46 @@ panel.onChange("settings", () => {
     world.setWeather(content.settings.weathers[0] ?? "CLEAR");
   world.schedule();
 });
+
+/**
+ * The hour and weather kept across a server restart (panel `keepTime`): a resource KVP written every minute, on
+ * stop and at txAdmin's shutdown; GlobalState already carries them across a restart of this resource alone. From
+ * WHIP's `server/time.lua` world row (LGPL-3.0), in a KVP instead of a table.
+ */
+function restoreSaved(): void {
+  try {
+    const saved = JSON.parse(GetResourceKvpString(SAVE_KVP) || "null") as {
+      minutes?: unknown;
+      weather?: unknown;
+    } | null;
+    if (typeof saved?.minutes === "number" && Number.isFinite(saved.minutes))
+      world.clock = { ...world.clock, base: saved.minutes, at: Date.now() };
+    if (
+      typeof saved?.weather === "string" &&
+      isWeather(saved.weather) &&
+      content.settings.weathers.includes(saved.weather)
+    )
+      world.weather = saved.weather;
+  } catch {
+    // Nothing readable: the panel's start hour.
+  }
+}
+
+function save(): void {
+  if (!content.settings.keepTime) return;
+  SetResourceKvp(
+    SAVE_KVP,
+    JSON.stringify({
+      minutes: minutesAt(world.clock, Date.now()) % 1440,
+      weather: world.weather,
+    }),
+  );
+}
+every(60_000, save, { name: "save time" });
+on("onResourceStop", (resource: string) => {
+  if (resource === GetCurrentResourceName()) save();
+});
+on("txAdmin:events:serverShuttingDown", save);
 
 onClientCallback(EVENTS.now, () => Date.now(), {
   rate: { count: 2, windowMs: 10_000 },

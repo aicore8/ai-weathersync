@@ -10,6 +10,8 @@
   "ADMIN_H_START_HOUR": "The clock starts at this hour when the server starts.",
   "ADMIN_F_FREEZE": "Stop the clock",
   "ADMIN_H_FREEZE": "Time stands still at the current hour.",
+  "ADMIN_F_KEEP_TIME": "Keep time across restarts",
+  "ADMIN_H_KEEP_TIME": "After a server restart the clock and weather go on from where they were. Off: the clock starts at the start hour.",
   "ADMIN_C_WEATHER": "Weather",
   "ADMIN_C_WEATHER_DESC": "The weather changes by itself through the list, or stays.",
   "ADMIN_F_DYNAMIC": "Changing weather",

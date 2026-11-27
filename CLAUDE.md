@@ -10,6 +10,7 @@ Time and weather, the same for every player, set in the admin panel (speed, star
 - Weather types are the shared contract's `WEATHERS` / `Weather` / `isWeather` (`@aicore8/shared`); never an own list.
 - Regions (panel `regions`: centre, radius, own weather list and interval) step on their own server timers, published as GlobalState `ai:rweather:<id>` (lib `RecordObjects` on both sides: an edit restarts only that region's timer and replaces only its client zone); a client inside one (a tall cylinder) shows the smallest region's weather instead of the world's.
 - Snow weather (XMAS, SNOW, SNOWLIGHT, BLIZZARD): the white ground pass and tracks (`ForceSnowPass`, panel switch) and the wheel grip lost in xmas snow (`SetVehicleXmasSnowFactor`, panel value, GTA default 0.2).
+- Panel `keepTime` (default off; WHIP's saved world row): the hour and weather are written to the resource KVP `aiweather:saved` every minute, on stop and at txAdmin shutdown, and read at a server start (a restart of this resource alone already keeps them through GlobalState).
 - Blackout, a frozen clock and dynamic weather can be changed at runtime through the exports (admin commands through ai-core's world layer); they hold until the panel setting changes or the resource restarts.
 
 ## Contracts

@@ -6,6 +6,7 @@ export const settingsFile: FileSpec = {
   sections: {
     timeScale: { type: "number", min: 0.1, max: 120 },
     freezeTime: { type: "bool" },
+    keepTime: { type: "bool", optional: true },
     startHour: { type: "number", min: 0, max: 23, integer: true },
     dynamic: { type: "bool" },
     weathers: {
@@ -56,6 +57,12 @@ export const settingsTab: TabSpec = {
           path: "freezeTime",
           label: "ADMIN_F_FREEZE",
           hint: "ADMIN_H_FREEZE",
+        },
+        {
+          widget: "switch",
+          path: "keepTime",
+          label: "ADMIN_F_KEEP_TIME",
+          hint: "ADMIN_H_KEEP_TIME",
         },
       ],
     },

@@ -2,6 +2,7 @@
   "$schema": "./schemas/settings.schema.json",
   "timeScale": 2,
   "freezeTime": false,
+  "keepTime": false,
   "startHour": 8,
   "dynamic": true,
   "weathers": [

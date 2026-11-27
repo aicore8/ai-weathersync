@@ -27,6 +27,8 @@ export interface Settings {
   /** Game minutes per real minute (GTA online: 30). */
   timeScale: number;
   freezeTime: boolean;
+  /** Keep the hour and weather across a server restart (else the clock starts at `startHour`). */
+  keepTime: boolean;
   startHour: number;
   /** Weather changes by itself every `changeMinutes`, picking from `weathers`. */
   dynamic: boolean;
@@ -85,6 +87,7 @@ export function readSettings(raw: unknown): Settings {
   return {
     timeScale: num(s.timeScale, 2, 0.1, 120),
     freezeTime: bool(s.freezeTime, false),
+    keepTime: bool(s.keepTime, false),
     startHour: int(s.startHour, 8, 0, 23),
     dynamic: bool(s.dynamic, true),
     weathers: list.length ? list : ["EXTRASUNNY", "CLEAR", "CLOUDS"],
