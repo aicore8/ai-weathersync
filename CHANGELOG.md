@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/aicore8/ai-weathersync/compare/v0.1.6...v0.2.0) (2026-11-28)
+
+
+### New Features
+
+* keep the hour and weather across server restarts (panel switch) ([cd79738](https://github.com/aicore8/ai-weathersync/commit/cd797388bf9b1c4b8c29927054516023de31cccf))
+* rain and snowfall strength in the panel ([ffc7564](https://github.com/aicore8/ai-weathersync/commit/ffc756400ec9f8cf338d1c17e91a0df809e51711))
+
+
+### Miscellaneous Chores
+
+* generated settings schema and defaults for the new fields ([8a688ce](https://github.com/aicore8/ai-weathersync/commit/8a688ceebb920af23bf164ccfba227b3160c5a62))
+
 ## [0.1.6](https://github.com/aicore8/ai-weathersync/compare/v0.1.5...v0.1.6) (2026-11-18)
 
 
