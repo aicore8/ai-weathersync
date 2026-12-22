@@ -80,9 +80,17 @@ class World {
 
 export const world = new World();
 const restored = clockState.get();
-if (restored) world.clock = restored;
-else if (content.settings.keepTime) restoreSaved();
-world.publish();
+if (restored) {
+  // A restart of this resource alone: the hour and the weather go on, what the commands had set ends.
+  const weather = weatherState.get()?.type;
+  if (isWeather(weather) && content.settings.weathers.includes(weather))
+    world.weather = weather;
+  world.clock = restored;
+  world.setClock(null);
+} else {
+  if (content.settings.keepTime) restoreSaved();
+  world.publish();
+}
 world.schedule();
 startRegionWeather(panel);
 let applied = content.settings;
