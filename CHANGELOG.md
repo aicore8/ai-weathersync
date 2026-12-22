@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.1](https://github.com/aicore8/ai-weathersync/compare/v0.2.0...v0.2.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* restarting the resource keeps the weather and ends a clock frozen by an admin command ([0f58d43](https://github.com/aicore8/ai-weathersync/commit/0f58d43dbff3fb7d2c348a9ae4709d758b8f568c))
+* the panel's blackout, freeze time and dynamic weather switches work again after an admin command ([d36a08b](https://github.com/aicore8/ai-weathersync/commit/d36a08ba9d7c31d782c6dc9268bf675791c20199))
+
+
+### Documentation
+
+* **rules:** match the note to the current code ([3cd2e63](https://github.com/aicore8/ai-weathersync/commit/3cd2e6371911ce878a3ae127fb97a2dc481fb4bd))
+
 ## [0.2.0](https://github.com/aicore8/ai-weathersync/compare/v0.1.6...v0.2.0) (2026-11-28)
 
 
