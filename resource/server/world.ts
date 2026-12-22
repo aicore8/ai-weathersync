@@ -26,7 +26,7 @@ class World {
     frozen: content.settings.freezeTime,
   };
   weather: Weather = content.settings.weathers[0] ?? "CLEAR";
-  /** Runtime overrides from the exports (admin commands); null = the panel's setting. */
+  /** Runtime overrides from the exports (admin commands); null = the panel's setting, also after a panel edit of that switch. */
   blackout: boolean | null = null;
   frozen: boolean | null = null;
   dynamic: boolean | null = null;
@@ -85,10 +85,17 @@ else if (content.settings.keepTime) restoreSaved();
 world.publish();
 world.schedule();
 startRegionWeather(panel);
+let applied = content.settings;
 panel.onChange("settings", () => {
+  const next = content.settings;
+  // The last one to set a switch wins: a panel edit of it ends the command's override, an edit elsewhere keeps it.
+  if (next.blackout !== applied.blackout) world.blackout = null;
+  if (next.freezeTime !== applied.freezeTime) world.frozen = null;
+  if (next.dynamic !== applied.dynamic) world.dynamic = null;
+  applied = next;
   world.setClock(null);
-  if (!content.settings.weathers.includes(world.weather))
-    world.setWeather(content.settings.weathers[0] ?? "CLEAR");
+  if (!next.weathers.includes(world.weather))
+    world.setWeather(next.weathers[0] ?? "CLEAR");
   world.schedule();
 });
 
